@@ -1,6 +1,6 @@
 ---
 title: "Final Q3"
-author: "your name here"
+author: "Leah Castro Galvan"
 date: "2026-05-15"
 output: html_document
 ---
@@ -22,17 +22,38 @@ Your mission, should you decide to accept, is to analyze the Fish data for these
 fishyData = read.csv('Fish.csv')
 ```
 
-In this section I loaded the csv data named Fish into my R so I can begin answering my research question. I ran into a problem where R couldnt find fish.csv and I realized I had to change the lowercase in fish to Fish to match the data.
+We first load Fish.csv into as fishyData in order to answer our research question: Is there a difference in the average weight of the three species- Beam,Perch and Pike?
 
 # Methods
+$$H_0: \text{There is no difference in the average weight of fish based on their spiecies.}$$ 
+$$H_A: \text{There is a siginificant difference in the average weight of fish among at least one of the three species.}$$ 
+The fishyData is both categorical and numerical so I will be using the numerical-categorical helper file to help me in answering my research question.
+Weight is the numerical varaible and species is the categorical variables.  
 
 # Data Description
 
+
 ## Graphial Description 
+
+```{r}
+basicCN <- ggplot(fishyData,aes(x=Species,y=Weight))
+
+basicCN + geom_boxplot()
+```
+
+This box plot implies there s a difference in weight across species. Bream has the highest median weight shown by the dark line in the center. Pike is next and then last is perch. Pikes box being taller indicates that its weights are spread out between each fish. Smelt being mushed together tells us that its weights are closer in range to each other than Pikes. The black dots represent outliers meaning they were different than the usual weights of that group of fish.  
 
 ## Numberical Description
 
+```{r}
+favstats(Weight~Species,data=fishyData)
+```
+
+The numerical summary also suggests there's a difference in the average weight across the three species Pike, Perch and Bream.Pike has the highest mean, followed by Bream and lowest between the three is Perch. 
+
 # Inferential results
+
+
 
 # Summary and Conclustions
 
