@@ -22,7 +22,13 @@ Your mission, should you decide to accept, is to analyze the Fish data for these
 fishyData = read.csv('Fish.csv')
 ```
 
-We first uplload our Fish.csv data as fishyData so we can use it in order to answer our research question: Is there a difference in the average weight of the three species- Beam,Perch and Pike?
+We first uplload our Fish.csv data as fishyData so we can use it in order to answer our research question: Is there a difference in the average weight of the three species- Beam,Perch and Pike? 
+
+When we load our data we can see it contains more data than for the three species we are using for this problem. To make our answer more accurate we will subset it to only include the three fish we are working with.
+```{r}
+threefish <- subset (fishyData, Species %in% c("Bream", "Perch", "Pike"))
+```
+
 
 # Methods
 $$H_0: \text{There is no difference in the average weight of fish based on their spiecies.}$$ 
@@ -36,31 +42,31 @@ In this section we will first create a side by side box plot in order to visuall
 ## Graphial Description 
 
 ```{r}
-basicCN <- ggplot(fishyData,aes(x=Species,y=Weight))
+basicCN <- ggplot(threefish,aes(x=Species,y=Weight))
 
 basicCN + geom_boxplot()
 ```
 
-This box plot implies there s a difference in weight across species. Bream has the highest median weight shown by the dark line in the center. Pike is next and then last is perch. Pikes box being taller indicates that its weights are spread out between each fish. Smelt being mushed together tells us that its weights are closer in range to each other than Pikes. The black dots represent outliers meaning they were different than the usual weights of that group of fish.  
+This box plot implies there s a difference in weight across species. Bream has the highest median weight shown by the dark line in the center. Pike is next and then last is perch. Pikes box being taller indicates that its weights are spread out between each fish.
 
 ## Numberical Description
 
 ```{r}
-favstats(Weight~Species,data=fishyData)
+favstats(Weight~Species,data=threefish)
 ```
 
-The numerical summary also suggests there's a difference in the average weight across the three species Pike, Perch and Bream.Pike has the highest mean, followed by Bream and lowest between the three is Perch. 
+The numerical summary also suggests there's a difference in the average weight across the three species Pike, Perch and Bream.Pike has the highest mean, followed by  Bream and lowest between the three is Perch. 
 
 # Inferential results
 
 ```{r}
-model1 <- aov(Weight~Species,data=fishyData)
+model1 <- aov(Weight~Species,data=threefish)
 summary.aov(model1)
 ```
 
-In this section I used the One Way Anova test to see the p-value which is shown at 2.11e-13 which is smaller than 0.05 proving there is a statistical difference between the three species of Pike, Perch and Bream. 
+In this section I used the One Way Anova test to see the p-value which is shown at 0.0025 which is smaller than 0.05 proving there is a statistical difference between the three species of Pike, Perch and Bream. 
 
 # Summary and Conclustions
 
 
-Through the data description we were able to see fishyData visually with a side by side boxplot and numerically with favstats, both of which indicated that there was a difference between the average weight of the three species Perch, Pike and Bream. We confirmed this suspicion in the inferential results section with the One Way Anova test which showed us a p-value below the 0.05 threshold rejecting the null hypothesis of no difference and proving $$H_A: \text{There is a siginificant difference in the average weight of fish among at least one of the three species.}$$ 
+Through the data description we were able to see fishyData visually with a side by side boxplot and numerically with favstats, both of which indicated that there was a difference between the average weight of the three species Perch, Pike and Bream. We confirmed this suspicion in the inferential results section with the One Way Anova test which showed us a p-value below the 0.05 threshold for no difference. The results from these tests rejected the null hypothesis and proved $$H_A: \text{There is a siginificant difference in the average weight of fish among at least one of the three species.}$$ 
