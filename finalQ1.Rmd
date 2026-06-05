@@ -28,10 +28,10 @@ We first load Fish.csv into as fishyData in order to answer our research questio
 $$H_0: \text{There is no difference in the average weight of fish based on their spiecies.}$$ 
 $$H_A: \text{There is a siginificant difference in the average weight of fish among at least one of the three species.}$$ 
 The fishyData is both categorical and numerical so I will be using the numerical-categorical helper file to help me in answering my research question.
-Weight is the numerical varaible and species is the categorical variables.  
+Weight is the numerical variable and species is the categorical variables.  
 
 # Data Description
-
+In this section we will create a side by side box plot to visually compare the weights between the three species. We will then produce a numerical data to help us answer our research question The information these tools will give us will help us come to a conclusion.
 
 ## Graphial Description 
 
@@ -53,7 +53,12 @@ The numerical summary also suggests there's a difference in the average weight a
 
 # Inferential results
 
+```{r}
+model1 <- aov(Weight~Species,data=fishyData)
+summary.aov(model1)
+```
 
+In this section I used the One Way Anova test to see the p-value which is shown at 2.11e-13 which is smaller than 0.05 proving there is a statistical difference between the three species of Pike, Perch and Bream. 
 
 # Summary and Conclustions
 
