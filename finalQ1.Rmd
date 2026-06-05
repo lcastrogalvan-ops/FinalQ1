@@ -63,4 +63,4 @@ In this section I used the One Way Anova test to see the p-value which is shown 
 # Summary and Conclustions
 
 
-
+Through the data description we were able to see fishyData visually with a side by side boxplot and numerically with favstats, both of which indicated that there was a difference between the average weight of the three species Perch, Pike and Bream. We confirmed this suspicion in the inferential results section with the One Way Anova test which showed us a p-value below the 0.05 threshold rejecting the null hypothesis of no difference and proving $$H_A: \text{There is a siginificant difference in the average weight of fish among at least one of the three species.}$$ 
