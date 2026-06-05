@@ -1,0 +1,40 @@
+---
+title: "Final Q3"
+author: "your name here"
+date: "2026-05-15"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tigerstats)
+library(tidyverse)
+```
+
+Final Q1.   This question is based on the Fish.csv data set.   The research questions is this:  "Is there a difference in the average weight of the three species of fish- Beam, Perch and Pike?
+
+In the Fish.csv data set, the variables are Species and Weight.
+
+Your mission, should you decide to accept, is to analyze the Fish data for these species, and answer the research question. 
+
+# Introduction
+```{r}
+fishyData = read.csv('Fish.csv')
+```
+
+In this section I loaded the csv data named Fish into my R so I can begin answering my research question. I ran into a problem where R couldnt find fish.csv and I realized I had to change the lowercase in fish to Fish to match the data.
+
+# Methods
+
+# Data Description
+
+## Graphial Description 
+
+## Numberical Description
+
+# Inferential results
+
+# Summary and Conclustions
+
+
+
