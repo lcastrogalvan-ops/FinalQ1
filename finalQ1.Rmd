@@ -1,5 +1,5 @@
 ---
-title: "Final Q3"
+title: "Final Q1"
 author: "Leah Castro Galvan"
 date: "2026-05-15"
 output: html_document
@@ -22,7 +22,7 @@ Your mission, should you decide to accept, is to analyze the Fish data for these
 fishyData = read.csv('Fish.csv')
 ```
 
-We first load Fish.csv into as fishyData in order to answer our research question: Is there a difference in the average weight of the three species- Beam,Perch and Pike?
+We first uplload our Fish.csv data as fishyData so we can use it in order to answer our research question: Is there a difference in the average weight of the three species- Beam,Perch and Pike?
 
 # Methods
 $$H_0: \text{There is no difference in the average weight of fish based on their spiecies.}$$ 
@@ -31,7 +31,7 @@ The fishyData is both categorical and numerical so I will be using the numerical
 Weight is the numerical variable and species is the categorical variables.  
 
 # Data Description
-In this section we will create a side by side box plot to visually compare the weights between the three species. We will then produce a numerical data to help us answer our research question The information these tools will give us will help us come to a conclusion.
+In this section we will first create a side by side box plot in order to visually compare the weights between the three species of fish in our fishyData. We will then produce a numerical result from our data to help us answer our research question. The information these tools will give us will help us come to a conclusion o which hypothesis is supported by the data. 
 
 ## Graphial Description 
 
